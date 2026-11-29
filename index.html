@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#101827">
+<title>ALAM CRAFTLAND HUB</title>
+<link rel="manifest" href="manifest.webmanifest">
+<style>
+:root{color-scheme:dark;--bg:#0b1220;--panel:#131f33;--line:#263650;--gold:#f6c453;--muted:#a9b7ca}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(160deg,#101b30,#080d17);font:16px system-ui,Arial;color:#f5f7fb}
+header{padding:26px 18px 18px;text-align:center;background:radial-gradient(circle at top,#263d60,#101827 70%);border-bottom:1px solid var(--line)}
+.logo{font-size:12px;letter-spacing:4px;color:var(--gold);font-weight:800}h1{font-size:25px;margin:8px 0 4px}header p{margin:0;color:var(--muted);font-size:13px}
+main{max-width:760px;margin:auto;padding:16px;display:grid;gap:14px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:17px;padding:17px;box-shadow:0 10px 25px #0003}
+h2{font-size:17px;margin:0 0 13px;color:var(--gold)}
+.small{font-size:12px;color:var(--muted)}
+.row{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:9px 0;border-bottom:1px solid var(--line)}
+.row:last-child{border:0}.value{font-weight:700;text-align:right;overflow-wrap:anywhere}
+button{border:0;border-radius:11px;padding:12px 14px;background:var(--gold);color:#171717;font-weight:800;font-size:14px;cursor:pointer}
+button.secondary{background:#263a58;color:#f4f7fb;border:1px solid #3a5274}
+button.danger{background:#512b35;color:#fff}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:13px}
+input{width:100%;padding:12px;border-radius:10px;border:1px solid #40536e;background:#0b1424;color:#fff;margin:6px 0 12px;font-size:16px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
+.stat{background:#0c1728;border:1px solid var(--line);border-radius:12px;padding:13px;text-align:center}
+.stat strong{display:block;font-size:24px;color:var(--gold)}.stat span{font-size:11px;color:var(--muted)}
+footer{text-align:center;color:var(--muted);font-size:11px;padding:5px 15px 24px}
+.notice{padding:10px;border-radius:10px;background:#0d2930;color:#a9e9d5;font-size:12px;margin-top:10px}
+@media(max-width:420px){.stats{gap:6px}.stat{padding:10px 4px}.stat strong{font-size:21px}}
+</style>
+</head>
+<body>
+<header><div class="logo">ALAM_EDITZ PRESENTS</div><h1>ALAM CRAFTLAND HUB</h1><p>Craftland Map Promotion & Personal Stats Tracker</p></header>
+<main>
+<section class="card">
+<h2>PLAYER PROFILE</h2>
+<div class="row"><span>Game</span><span class="value">Free Fire MAX · Indonesia</span></div>
+<div class="row"><span>Player UID</span><span class="value" id="uid">7405822945</span></div>
+<div class="row"><span>In-game name</span><span class="value" id="ign">ᴰᴹᵀ┋Fᴀʀᴇᴇʜᴀ</span></div>
+<div class="actions"><button class="secondary" onclick="copyText('7405822945')">Copy UID</button><button class="secondary" onclick="copyText('ᴰᴹᵀ┋Fᴀʀᴇᴇʜᴀ')">Copy Name</button></div>
+</section>
+<section class="card">
+<h2>CRAFTLAND MAP</h2>
+<div class="small">Your saved map code</div>
+<p id="mapcode" style="font-weight:800;overflow-wrap:anywhere;line-height:1.7">#FREEFIRE416FCDD54FB72FAD77E877BE2646B915B945</p>
+<div class="actions"><button onclick="copyText(document.getElementById('mapcode').innerText)">Copy Map Code</button><button class="secondary" onclick="shareMap()">Share Map</button></div>
+<div class="notice">Map promotion is manual. This app does not create fake followers, likes, visits, or interact with Garena accounts.</div>
+</section>
+<section class="card">
+<h2>MY MAP TRACKER</h2>
+<div class="stats">
+<div class="stat"><strong id="followers">0</strong><span>FOLLOWERS</span></div>
+<div class="stat"><strong id="likes">0</strong><span>LIKES</span></div>
+<div class="stat"><strong id="visits">0</strong><span>VISITS</span></div>
+</div>
+<p class="small">Numbers manually entered by you. They are saved on this device.</p>
+<label class="small" for="f">Followers</label><input id="f" type="number" min="0" placeholder="Current followers">
+<label class="small" for="l">Likes</label><input id="l" type="number" min="0" placeholder="Current likes">
+<label class="small" for="v">Visits</label><input id="v" type="number" min="0" placeholder="Current visits">
+<div class="actions"><button onclick="saveStats()">Save Stats</button><button class="secondary" onclick="exportCSV()">Export CSV</button><button class="danger" onclick="resetStats()">Reset</button></div>
+</section>
+<section class="card">
+<h2>ABOUT</h2>
+<p style="margin:0;line-height:1.6">ALAM CRAFTLAND HUB is a personal helper for keeping your Craftland map details, sharing your map code, and recording stats manually. It does not ask for your game password, OTP, or account login.</p>
+</section>
+</main>
+<footer>ALAM CRAFTLAND HUB · Version 1.0 · Personal tracker</footer>
+<script>
+const key='alamCraftlandStats';
+function getStats(){try{return JSON.parse(localStorage.getItem(key))||{followers:0,likes:0,visits:0}}catch(e){return {followers:0,likes:0,visits:0}}}
+function render(){let s=getStats();['followers','likes','visits'].forEach(k=>{document.getElementById(k).textContent=s[k];document.getElementById(k[0]).value=s[k]})}
+function saveStats(){let s={followers:Math.max(0,+document.getElementById('f').value||0),likes:Math.max(0,+document.getElementById('l').value||0),visits:Math.max(0,+document.getElementById('v').value||0)};localStorage.setItem(key,JSON.stringify(s));render();alert('Stats saved on this device.')}
+function resetStats(){if(confirm('Reset all saved stats?')){localStorage.removeItem(key);render()}}
+function copyText(t){if(navigator.clipboard){navigator.clipboard.writeText(t).then(()=>alert('Copied!')).catch(()=>prompt('Copy this text:',t))}else prompt('Copy this text:',t)}
+function shareMap(){let t='Check my Free Fire MAX Craftland map!\\nMap code: '+document.getElementById('mapcode').innerText+'\\nPlayer: ᴰᴹᵀ┋Fᴀʀᴇᴇʜᴀ';if(navigator.share)navigator.share({title:'Craftland Map',text:t}).catch(()=>{});else copyText(t)}
+function exportCSV(){let s=getStats();let csv='Metric,Value\\nFollowers,'+s.followers+'\\nLikes,'+s.likes+'\\nVisits,'+s.visits;let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download='alam-craftland-stats.csv';a.click();URL.revokeObjectURL(a.href)}
+if('serviceWorker' in navigator && location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js').catch(()=>{});
+render();
+</script>
+</body></html>
