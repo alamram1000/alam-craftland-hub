@@ -5,5 +5,13 @@
   "display": "standalone",
   "background_color": "#0b1220",
   "theme_color": "#101827",
-  "description": "Craftland map promotion and personal stats tracker"
+  "description": "Craftland map promotion and personal stats tracker",
+  "icons": [
+    {
+      "src": "./ALAM_CRAFTLAND_HUB_PREMIUM_LOGO-1.jpg",
+      "sizes": "any",
+      "type": "image/jpeg",
+      "purpose": "any"
+    }
+  ]
 }
